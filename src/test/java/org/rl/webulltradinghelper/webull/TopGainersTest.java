@@ -56,14 +56,14 @@ class TopGainersTest {
         assertTrue(selection.symbols().isEmpty());
     }
 
-    @Test void capsSelectionAtHighestRankedTenEligibleSymbols() {
+    @Test void capsSelectionAtHighestRankedTwentyEligibleSymbols() {
         var selection = new SymbolSelection(settings(true), WebullPropertiesTest.properties(true));
         selection.replace(java.util.stream.IntStream.range(0, 170)
                 .mapToObj(i -> stock("S" + i, i < 5 ? "11" : "1")).toList());
-        assertEquals(10, selection.symbols().size());
+        assertEquals(20, selection.symbols().size());
         assertTrue(selection.symbols().contains("S5"));
-        assertTrue(selection.symbols().contains("S14"));
-        assertFalse(selection.symbols().contains("S15"));
+        assertTrue(selection.symbols().contains("S24"));
+        assertFalse(selection.symbols().contains("S25"));
     }
 
     @Test void livePriceExitsAndLaterRankingCanRequalify() {

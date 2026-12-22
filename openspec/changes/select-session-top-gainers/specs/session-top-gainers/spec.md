@@ -31,7 +31,7 @@ When discovery and streaming are enabled, the system SHALL request the top 200 U
 - **THEN** the next discovery request waits at least 60 seconds and no immediate retry occurs
 
 ### Requirement: Price and symbol eligibility
-The system SHALL select up to 10 highest-ranked eligible stocks for the active session, filtering before limiting. Eligible stocks SHALL have valid symbols, positive gains, and known prices from $0.10 through $10.00 inclusive. Successful empty results SHALL clear selection; fewer than 10 eligible stocks SHALL remain a smaller selection. Discovery SHALL NOT fall back to manual symbols.
+The system SHALL select up to 20 highest-ranked eligible stocks for the active session, filtering before limiting. Eligible stocks SHALL have valid symbols, positive gains, and known prices from $0.10 through $10.00 inclusive. Successful empty results SHALL clear selection; fewer than 20 eligible stocks SHALL remain a smaller selection. Discovery SHALL NOT fall back to manual symbols.
 
 #### Scenario: Boundary prices
 - **WHEN** prices are 0.0999, 0.10, 10.00, and 10.0001
@@ -61,9 +61,9 @@ The system SHALL add newly eligible symbols and remove departed symbols without 
 - **THEN** only the latest desired symbols are restored
 - **AND** application shutdown stops polling and subscription work
 
-#### Scenario: Top ten after filtering
-- **WHEN** more than 10 ranking entries satisfy the price filter
-- **THEN** only the highest-ranked 10 eligible stocks are selected
+#### Scenario: Top 20 after filtering
+- **WHEN** more than 20 distinct stocks meet all eligibility criteria
+- **THEN** only the highest-ranked 20 eligible stocks are selected
 
 ### Requirement: Shared application timezone
 The application SHALL use America/Chicago for its shared clock, session selection, and application-generated log timestamps, including JSON receive-time display. Receive instants SHALL retain precision and provider timestamp fields SHALL remain unchanged.

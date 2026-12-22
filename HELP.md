@@ -211,7 +211,7 @@ There is no HTTP endpoint or separate candle file in this increment.
 
 When `webull.top-gainers.enabled=true`, the manual symbol list is ignored. The
 app starts with no selected stocks and polls the first 200 ranked US stocks
-using descending percentage gain. It follows the highest-ranked 10 eligible gainers priced
+using descending percentage gain. It follows the highest-ranked 20 eligible gainers priced
 between $0.10 and $10.00 inclusive, as requested for each active session.
 
 | Chicago local time | Webull ranking |

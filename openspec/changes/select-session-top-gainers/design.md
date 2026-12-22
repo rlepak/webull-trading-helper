@@ -35,7 +35,7 @@ Enable webull.top-gainers.enabled locally. Preserve PLCE manual fallback for dis
 
 ### Verified subscription ceiling
 
-Webull live verification returned HTTP 417, `TOO_MANY_SYMBOLS_SUBSCRIPTION`, with a maximum of 100 subscribed tickers. The requested selection now uses the highest-ranked 10 eligible stocks from the first 200 ranking entries. Filtering happens before this cap.
+Webull live verification returned HTTP 417, `TOO_MANY_SYMBOLS_SUBSCRIPTION`, with a maximum of 100 subscribed tickers. The requested selection now uses the highest-ranked 20 eligible stocks from the first 200 ranking entries. Filtering happens before this cap.
 
 ## Shared time convention
 

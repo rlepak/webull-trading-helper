@@ -87,7 +87,7 @@ must be established for the user's account rather than inferred from the mobile 
   DAY_1 from 08:30–15:00, and AFTER_MARKET otherwise in America/Chicago.
 - Eligibility: Positive gain, valid symbol and price in the inclusive $0.10–$10.00
   range among the first 200 returned ranking entries, capped at the highest-ranked
-  10 eligible stocks for the active session. Exclude unknown prices.
+  20 eligible stocks for the active session. Exclude unknown prices.
 - Stream behavior: Add/remove only changed symbols on the existing socket; remove
   stocks whose observed trade/snapshot price exits the range. Reconnect restores
   the latest selection. A failed fetch preserves the previous list; successful
@@ -95,7 +95,7 @@ must be established for the user's account rather than inferred from the mobile 
 - Configuration: Only application.properties; preserve manual symbol fallback
   when discovery is disabled. Apply the wall-clock schedule every day.
 - Acceptance criteria: [Session top-gainers spec](openspec/changes/select-session-top-gainers/specs/session-top-gainers/spec.md).
-- Verification: The top-10 revision passed all 24 tests and strict OpenSpec validation. Prior live discovery
+- Verification: The 20-stock revision passed all 49 Maven tests and strict validation for this change. Prior live discovery
   and all three data subscriptions succeeded; 1,282 events received and ranking
   membership changes reconciled on the same socket. See
   [verification evidence](openspec/changes/select-session-top-gainers/verification.md).
@@ -170,4 +170,4 @@ Copy this block for each new requirement; replace placeholders before specifying
 - Verification: Add evidence or a link when verified.
 ```
 
-Webull live verification returned HTTP 417, `TOO_MANY_SYMBOLS_SUBSCRIPTION`, with a maximum of 100 subscribed tickers. The requested selection now uses the highest-ranked 10 eligible stocks from the first 200 ranking entries. Filtering happens before this cap.
+Webull live verification returned HTTP 417, `TOO_MANY_SYMBOLS_SUBSCRIPTION`, with a maximum of 100 subscribed tickers. The requested selection now uses the highest-ranked 20 eligible stocks from the first 200 ranking entries. Filtering happens before this cap.

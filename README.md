@@ -3,7 +3,7 @@
 Java 21 / Spring Boot collector for Webull US-stock market data.
 
 - Polls session top gainers every five seconds, with failure backoff.
-- Follows the highest-ranked 10 stocks priced $0.10–$10.00 with positive gains.
+- Follows the highest-ranked 20 stocks priced $0.10–$10.00 with positive gains.
 - Receives quotes, snapshots and trades over TLS MQTT.
 - Records raw events in hourly binary files with precise receive timestamps.
 - Builds receive-time ten-second OHLCV/VWAP candles in bounded memory.

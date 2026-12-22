@@ -25,8 +25,8 @@ None in the main spec inventory. This builds on the verified, unarchived webull-
 
 ## Impact
 
-Adds a read-only screener gateway, session selector, polling lifecycle and dynamic subscription reconciliation. Existing MQTT transport, typed events, and credential handling remain in use. The current manual PLCE setting is preserved as the disabled-discovery fallback. Filter the bounded provider ranking first, then select at most 10 eligible stocks for the active session.
+Adds a read-only screener gateway, session selector, polling lifecycle and dynamic subscription reconciliation. Existing MQTT transport, typed events, and credential handling remain in use. The current manual PLCE setting is preserved as the disabled-discovery fallback. Filter the bounded provider ranking first, then select at most 20 eligible stocks for the active session.
 
-Webull live verification returned HTTP 417, `TOO_MANY_SYMBOLS_SUBSCRIPTION`, with a maximum of 100 subscribed tickers. The requested selection now uses the highest-ranked 10 eligible stocks from the first 200 ranking entries. Filtering happens before this cap.
+Webull live verification returned HTTP 417, `TOO_MANY_SYMBOLS_SUBSCRIPTION`, with a maximum of 100 subscribed tickers. The requested selection now uses the highest-ranked 20 eligible stocks from the first 200 ranking entries. Filtering happens before this cap.
 
 Application-generated timestamps and the shared clock use America/Chicago consistently; provider timestamps retain their original representation.

@@ -19,3 +19,7 @@
 ## 5. Shared Chicago time
 
 - [x] 5.1 Unify the shared clock, session timezone and application-generated log timestamps around Chicago; verify winter/summer display and run Maven and strict spec checks.
+
+## 6. Expand selection to 20 stocks
+
+- [x] 6.1 Select the first 20 eligible stocks after filtering, update documentation and boundary coverage, and run Maven and strict OpenSpec validation.

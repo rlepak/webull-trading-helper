@@ -39,3 +39,7 @@ retains its exact Instant and original provider fields. Winter and summer receiv
 time assertions pass, including nanosecond precision in winter.
 Maven: 25 tests passed, no failures/errors/skips. Strict OpenSpec validation:
 both active changes passed. Binary recording and replay remain planned work.
+
+## 20-stock revision
+
+The offline boundary test skips five overpriced stocks, includes S5 and S24, and excludes S25. All 49 Maven tests passed with live trading disabled. Strict OpenSpec validation passed for this change and four others. Five unrelated premarket changes lacked spec deltas. No live check was performed for this revision.

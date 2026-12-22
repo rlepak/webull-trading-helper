@@ -33,7 +33,7 @@ public class SymbolSelection {
                     || row.changeRatio() == null || row.changeRatio().signum() <= 0) continue;
             String symbol = row.symbol().trim().toUpperCase(Locale.ROOT);
             if (symbol.matches("[A-Z0-9][A-Z0-9./-]{0,19}")) next.add(symbol);
-            if (next.size() == 10) break; // Top ten eligible stocks in provider ranking order.
+            if (next.size() == 20) break; // Keep provider ranking order after filtering.
         }
         if (!next.equals(symbols)) {
             log.debug("Webull eligible gainers changed previous={} current={} symbols={}", symbols.size(), next.size(), next);
