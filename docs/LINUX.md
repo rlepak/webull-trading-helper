@@ -124,7 +124,7 @@ Updates preserve the runtime configuration. Run `git pull --ff-only`, then
 `./mvnw clean verify` and reinstall outside recording hours to avoid a gap.
 
 The timer starts collection Monday through Friday at 03:00 and requests graceful
-shutdown at 20:00 America/Chicago, including weekday holidays. It checks the
+shutdown at 20:00 America/Chicago, excluding full-day NYSE holidays. It checks the
 current window on reboot. Only enable the timer. The collector service stays
 inactive outside this window. This operating schedule does not change how
 the application labels events. Check clock synchronization with `timedatectl`.
@@ -132,6 +132,24 @@ the application labels events. Check clock synchronization with `timedatectl`.
 `Restart=on-failure` restarts a failed process. It does not detect a stalled feed
 or a recorder marked FAILED while the Java process remains alive. See the
 [systemd service reference](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html).
+
+## Update the holiday calendar
+
+The shared window script covers [NYSE closures](https://www.nyse.com/trade/hours-calendars)
+for 2026–2028, including observed dates. Early closes keep the full collection
+window. Refresh the list in `deploy/linux/window` before 2029 or after a new
+closure announcement. Outside coverage the scheduler logs a warning and uses
+the weekday schedule. The timer still fires on holidays to enforce the stop.
+
+For an existing installation, run from the checkout as your normal user.
+
+```sh
+git pull --ff-only && sh deploy/linux/update-window.sh
+```
+
+This tests the window, replaces the installed script atomically and reapplies
+the schedule. An eligible running collector keeps its PID. No JAR rebuild or
+credential changes are needed.
 
 ## Confirm collection and transfer recordings
 

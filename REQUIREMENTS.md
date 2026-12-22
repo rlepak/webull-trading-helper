@@ -34,6 +34,7 @@ Assign subsequent IDs in sequence and keep IDs stable when reordering.
 | 3 | REQ-003 | Record hourly binary market data | Verified | REQ-002 | [record-binary-market-data](openspec/changes/record-binary-market-data/proposal.md) |
 | 4 | REQ-004 | Report health every five minutes with quiet console | Verified | REQ-003 | [periodic-health-logging](openspec/changes/periodic-health-logging/proposal.md) |
 | 5 | REQ-005 | Aggregate observed trades into 10-second candles | Verified | REQ-004 | [aggregate-ten-second-bars](openspec/changes/aggregate-ten-second-bars/proposal.md) |
+| 6 | REQ-006 | Skip US equity market holidays on Linux | Verified | REQ-003 | [skip-market-holidays](openspec/changes/skip-market-holidays/proposal.md) |
 
 ## Requirement entries
 
@@ -129,6 +130,12 @@ must be established for the user's account rather than inferred from the mobile 
 - Raw binary recordings stay unchanged; replay runner and exchange-time candles remain follow-up work.
 - Verification: 49 tests and strict validation of all five changes passed, including
   idle scheduler execution. See [evidence](openspec/changes/aggregate-ten-second-bars/verification.md).
+
+### REQ-006 — Skip full-day market closures on Linux
+
+- Status: Verified
+- Scope: Keep the 03:00–20:00 Chicago weekday schedule on trading days, including early closes. Skip full-day NYSE closures.
+- OpenSpec change: [skip-market-holidays](openspec/changes/skip-market-holidays/proposal.md).
 
 Statuses: **Draft** → **Specified** → **In progress** → **Verified** → **Done**.
 Use **Blocked** when progress requires an unresolved decision or dependency, and

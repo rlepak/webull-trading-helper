@@ -220,6 +220,10 @@ between $0.10 and $10.00 inclusive, as requested for each active session.
 | 08:30 inclusive–15:00 exclusive | `DAY_1` |
 | All other times | `AFTER_MARKET` |
 
+The [Linux scheduler](docs/LINUX.md#update-the-holiday-calendar) skips weekends
+and full-day NYSE closures for 2026–2028. Early closes retain normal collection hours.
+The Java session classifier runs independently of this service schedule.
+
 This uses `America/Chicago`, following daylight saving time. The requested
 wall-clock schedule applies every day, including weekends, holidays, and overnight;
 it is not an exchange calendar and does not imply the market is open.
