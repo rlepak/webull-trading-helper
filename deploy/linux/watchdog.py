@@ -178,7 +178,8 @@ def check(now, free, observation, state, notify, restart):
     save(state)
     if retry:
         restart()
-    prefix = f"Webull {name} {now:%H:%M %Z}"
+    label = {"PRE_MARKET": "Premarket", "DAY_1": "Regular market", "AFTER_MARKET": "Aftermarket"}[name]
+    prefix = f"Webull {now:%Y-%m-%d %H:%M %Z} · {label}"
     issues = state["incidents"]
     # Send critical alerts before less urgent notifications.
     for key, issue in sorted(issues.items(), key=lambda pair: pair[1]["level"] != "critical"):

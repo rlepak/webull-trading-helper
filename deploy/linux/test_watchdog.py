@@ -41,6 +41,15 @@ class WatchdogTest(unittest.TestCase):
             self.assertEqual(self.notify.call_args.args[1], silent)
         self.assertEqual(self.notify.call_count, 3)
 
+    def test_notification_date(self):
+        self.now = self.now.replace(hour=13, minute=57)
+        self.tick()
+        self.notify.assert_called_once_with(
+            "🟢 Webull 2026-12-22 13:57 CST · Regular market — Connected and recording", False)
+        self.now = self.now.replace(year=2027, month=7, day=6, hour=19)
+        self.tick(free=4)
+        self.assertIn("2027-07-06 19:57 CDT · Aftermarket", self.notify.call_args.args[0])
+
     def test_delay(self):
         self.now = self.now.replace(hour=8, minute=34)
         self.tick()
