@@ -1,0 +1,7 @@
+[Unit]
+Description=Apply Chicago collection window
+After=time-sync.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/webull-trading-helper/window apply

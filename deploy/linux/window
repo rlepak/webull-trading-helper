@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+when=$(TZ=America/Chicago date '+%u%H')
+if [ "$when" -lt 600 ] && [ "${when#?}" -ge 3 ] && [ "${when#?}" -lt 20 ]; then
+    action=start
+else
+    action=stop
+fi
+if [ "${1:-}" = apply ]; then
+    exec /usr/bin/systemctl --no-block "$action" webull-trading-helper.service
+fi
+[ "$action" = start ]

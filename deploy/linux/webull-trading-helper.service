@@ -1,0 +1,15 @@
+[Unit]
+Description=Webull market data collector
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=webull
+WorkingDirectory=/opt/webull-trading-helper
+ExecCondition=/opt/webull-trading-helper/window
+ExecStart=/usr/bin/java -Xms256m -Xmx1g -jar /opt/webull-trading-helper/dist/webull-trading-helper.jar --spring.config.location=file:/opt/webull-trading-helper/src/main/resources/application.properties
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=90
+UMask=0077
+NoNewPrivileges=true

@@ -1,0 +1,12 @@
+[Unit]
+Description=Check Chicago collection window at boot and session boundaries
+
+[Timer]
+OnBootSec=10s
+OnCalendar=Mon..Fri *-*-* 03:00:00 America/Chicago
+OnCalendar=Mon..Fri *-*-* 20:00:00 America/Chicago
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
