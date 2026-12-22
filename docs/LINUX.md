@@ -91,52 +91,43 @@ The explicit `spring.config.location` loads your manually maintained file on eac
 start, overriding the default search locations. See Spring's
 [external configuration reference](https://docs.spring.io/spring-boot/reference/features/external-config.html).
 
-## Start automatically with systemd
+## Scheduled service from GitHub
 
-This example assumes a checkout at `/opt/webull-trading-helper`, an existing
-non-root service account named `webull`, and Java 21 at `/usr/bin/java`. Adjust those
-paths/account to your server. The account must be able to read the JAR and the
-properties file and write `data/` and `.webull/` under the working directory.
-
-After building, install the release under a stable path before creating the service:
+On Ubuntu 24.04 with systemd, build as your normal user before adding credentials.
+Keep the checkout separate from the runtime directory under /opt.
 
 ```sh
-mkdir -p dist
-cp target/webull-trading-helper-0.0.1-SNAPSHOT.jar dist/webull-trading-helper.jar
+sudo apt update
+sudo apt install -y git openjdk-21-jdk-headless ca-certificates tzdata
+git clone https://github.com/rlepak/webull-trading-helper.git
+cd webull-trading-helper
+./mvnw clean verify
+mkdir -p src/main/resources
+(umask 077 && touch src/main/resources/application.properties)
+chmod 600 src/main/resources/application.properties
 ```
 
-Save this unit as `/etc/systemd/system/webull-trading-helper.service` on Linux:
-
-```ini
-[Unit]
-Description=Webull market-data collector
-Wants=network-online.target
-After=network-online.target
-
-[Service]
-Type=simple
-User=webull
-WorkingDirectory=/opt/webull-trading-helper
-ExecStart=/usr/bin/java -Xms256m -Xmx1g -jar /opt/webull-trading-helper/dist/webull-trading-helper.jar --spring.config.location=file:/opt/webull-trading-helper/src/main/resources/application.properties
-Restart=on-failure
-RestartSec=10
-TimeoutStopSec=90
-UMask=0077
-
-[Install]
-WantedBy=multi-user.target
-```
+Fill in the single properties file above or copy it securely from your Mac.
+For raw collection use spring.main.web-application-type=none and aggregation.enabled=false.
+Then run from the checkout root
 
 ```sh
-sudo systemctl daemon-reload
-sudo systemctl enable --now webull-trading-helper
-sudo systemctl status webull-trading-helper
-sudo journalctl -u webull-trading-helper -f
+sudo sh deploy/linux/install.sh
+sudo systemctl list-timers webull-schedule.timer
+sudo journalctl -u webull-trading-helper -n 30
 ```
 
-After a properties edit, use `sudo systemctl restart webull-trading-helper`.
-For a new release, build first, stop the service, replace the JAR in `dist/`, then
-start the service. Do not overwrite the JAR while its process is running.
+The installer copies the first configuration into
+`/opt/webull-trading-helper/src/main/resources/application.properties`.
+After verifying installation, remove the private checkout copy before future builds.
+Updates preserve the runtime configuration. Run `git pull --ff-only`, then
+`./mvnw clean verify` and reinstall outside recording hours to avoid a gap.
+
+The timer starts collection Monday through Friday at 03:00 and requests graceful
+shutdown at 20:00 America/Chicago, including weekday holidays. It checks the
+current window on reboot. Only enable the timer. The collector service stays
+inactive outside this window. This operating schedule does not change how
+the application labels events. Check clock synchronization with `timedatectl`.
 
 `Restart=on-failure` restarts a failed process. It does not detect a stalled feed
 or a recorder marked FAILED while the Java process remains alive. See the

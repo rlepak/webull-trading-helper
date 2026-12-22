@@ -1,7 +1,7 @@
 # Webull Trading Helper
 
 See [README.md](README.md) for the quick start and [Linux setup](docs/LINUX.md)
-for server configuration, startup and transferring recordings.
+for the GitHub build, weekday systemd schedule (03:00–20:00 Chicago time), and recording transfers.
 
 ## Spec-driven development with OpenSpec
 
