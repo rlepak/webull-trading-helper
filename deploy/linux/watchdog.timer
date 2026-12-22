@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Webull health every five minutes
+
+[Timer]
+OnCalendar=*-*-* *:00/5:30
+AccuracySec=1s
+Unit=webull-watchdog.service
+
+[Install]
+WantedBy=timers.target

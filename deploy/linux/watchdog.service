@@ -1,0 +1,16 @@
+[Unit]
+Description=Webull collector health and Telegram alerts
+After=webull-schedule.service network-online.target
+
+[Service]
+Type=oneshot
+ExecCondition=/opt/webull-trading-helper/window
+ExecStart=/usr/bin/python3 -I /opt/webull-trading-helper/watchdog.py
+StateDirectory=webull-watchdog
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+TimeoutStartSec=150

@@ -269,3 +269,5 @@ in this first implementation. See the active OpenSpec change for its requirement
 Official references: [OpenSpec](https://github.com/Fission-AI/OpenSpec),
 [CLI reference](https://github.com/Fission-AI/OpenSpec/blob/main/docs/cli.md),
 [Codex integration](https://github.com/Fission-AI/OpenSpec/blob/main/docs/supported-tools.md).
+
+See the [optional Linux watchdog](docs/LINUX.md#optional-telegram-watchdog) for session confirmations and incident alerts.

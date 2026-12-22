@@ -35,6 +35,7 @@ Assign subsequent IDs in sequence and keep IDs stable when reordering.
 | 4 | REQ-004 | Report health every five minutes with quiet console | Verified | REQ-003 | [periodic-health-logging](openspec/changes/periodic-health-logging/proposal.md) |
 | 5 | REQ-005 | Aggregate observed trades into 10-second candles | Verified | REQ-004 | [aggregate-ten-second-bars](openspec/changes/aggregate-ten-second-bars/proposal.md) |
 | 6 | REQ-006 | Skip US equity market holidays on Linux | Verified | REQ-003 | [skip-market-holidays](openspec/changes/skip-market-holidays/proposal.md) |
+| 7 | REQ-007 | Monitor Linux collection and notify via Telegram | Verified | REQ-004, REQ-006 | [monitor-linux-collector](openspec/changes/monitor-linux-collector/proposal.md) |
 
 ## Requirement entries
 
@@ -136,6 +137,12 @@ must be established for the user's account rather than inferred from the mobile 
 - Status: Verified
 - Scope: Keep the 03:00–20:00 Chicago weekday schedule on trading days, including early closes. Skip full-day NYSE closures.
 - OpenSpec change: [skip-market-holidays](openspec/changes/skip-market-holidays/proposal.md).
+
+### REQ-007 — Monitor Linux collection
+
+- Status: Verified
+- Scope: Session confirmations, incident and recovery alerts, bounded restarts and no daily summary.
+- OpenSpec change: [monitor-linux-collector](openspec/changes/monitor-linux-collector/proposal.md).
 
 Statuses: **Draft** → **Specified** → **In progress** → **Verified** → **Done**.
 Use **Blocked** when progress requires an unresolved decision or dependency, and

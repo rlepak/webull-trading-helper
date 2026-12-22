@@ -176,3 +176,40 @@ To avoid stopping collection, transfer only finalized files, such as a completed
 prior Chicago date, rather than the current file being appended. Keep originals
 until the copy is verified. The binary format is portable; a replay/backtest runner
 is still follow-up work.
+
+## Optional Telegram watchdog
+
+On Ubuntu 24.04 use Python 3 and the installed holiday-aware window. First run
+`sh deploy/linux/update-window.sh` if the server predates holiday exclusion.
+Create a private bot with Telegram's @BotFather, start a private conversation
+with it and obtain your numeric private chat ID from its Bot API getUpdates
+response. Never paste credentials into chat, shell history or the checkout.
+
+Use `sudoedit /opt/webull-trading-helper/src/main/resources/application.properties`.
+Add the keys `watchdog.telegram.bot-token` and `watchdog.telegram.chat-id` as
+plain key=value lines. Keep this file owned by root:webull with mode 0640.
+From the repository root run
+
+```sh
+sudo sh deploy/linux/install-watchdog.sh
+sudo systemctl list-timers webull-watchdog.timer
+sudo journalctl -u webull-watchdog.service -n 20 --no-pager
+```
+
+The installer checks syntax only, without sending messages or restarting Java.
+The timer checks at 30 seconds past each five-minute boundary. The existing
+window suppresses closed days and hours. Each session gets one confirmation
+after five minutes and a qualifying health report. The first premarket
+confirmation is silent. Other messages request normal Telegram delivery.
+No daily summary is sent. See [thresholds](../openspec/changes/monitor-linux-collector/specs/collector-watchdog/spec.md).
+
+The root oneshot reads the journal, available disk and systemd state. It can
+restart the collector once per unexpected stop or failed recorder incident
+(at least 15 GiB free for recorder recovery), capped at three attempts per
+30 minutes. Existing systemd crash recovery remains independent. Stop the
+watchdog timer before planned maintenance. Resume with
+`sudo systemctl start webull-watchdog.timer`. State in
+`/var/lib/webull-watchdog/state.json` survives reboots and resets each Chicago
+collection day. Failures to send are logged without credentials and retried
+on the next eligible check if still relevant. A host outage, a short incident
+between samples or complete loss of internet may go unreported.
